@@ -1,0 +1,6 @@
+#!/bin/sh
+
+. "$(dirname "$0")/.common.sh"
+
+set -e
+date --date="$(curl -sLI "$deb_url" | grep -i "^last-modified:" | cut -f2- -d:)" +%s
